@@ -10,8 +10,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#0e0d0b; --ink2:#15130f; --ivory:#efe9de; --ivory2:#e6ded0;
-  --muted:#a39b8d; --gold:#c9a96e; --line:rgba(239,233,222,.14);
+  --ink:#10272B; --ink2:#204448; --teal:#467B80; --platinum:#B7D5D6; --ivory:#F3F0E9; --ivory2:#B7D5D6;
+  --muted:#9AB7B9; --gold:#C6B18A; --line:rgba(183,213,214,.18);
   --display:'Tenor Sans','Optima','Avenir Next',sans-serif; --sans:'Jost','Avenir Next',system-ui,sans-serif;
   --pad:clamp(20px,5vw,80px);
 }
@@ -26,30 +26,30 @@ h1,h2{text-transform:uppercase}
 h2{font-size:clamp(31px,4.3vw,64px);letter-spacing:.01em}
 h3{font-size:clamp(22px,1.9vw,27px)}
 em{font-style:normal;color:var(--gold)}
-.label{font-size:11px;letter-spacing:.36em;text-transform:uppercase;color:var(--gold);font-weight:400}
+.label{font-size:11px;letter-spacing:.36em;text-transform:uppercase;color:var(--platinum);font-weight:400}
 section{padding:clamp(88px,12vw,180px) var(--pad);position:relative}
 
 header{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px var(--pad);transition:.4s;border-bottom:1px solid transparent}
-header.solid{background:rgba(14,13,11,.9);backdrop-filter:blur(14px);border-color:var(--line);padding-top:14px;padding-bottom:14px}
+header.solid{background:rgba(16,39,43,.9);backdrop-filter:blur(14px);border-color:var(--line);padding-top:14px;padding-bottom:14px}
 .logo{font:400 17px var(--display);letter-spacing:.34em;text-transform:uppercase;white-space:nowrap}
 nav{display:flex;gap:40px;font-size:11px;letter-spacing:.26em;text-transform:uppercase;align-items:center}
-nav a{opacity:.75;transition:.3s} nav a:hover{opacity:1;color:var(--gold)}
-nav .navcta{opacity:1;border:1px solid rgba(201,169,110,.55);padding:10px 22px;white-space:nowrap}
+nav a{opacity:.75;transition:.3s} nav a:hover{opacity:1;color:var(--platinum)}
+nav .navcta{opacity:1;border:1px solid rgba(183,213,214,.55);padding:10px 22px;white-space:nowrap}
 @media(max-width:960px){nav a:not(.navcta){display:none}.logo{font-size:13px;letter-spacing:.22em}nav .navcta{padding:8px 14px;font-size:10px;letter-spacing:.18em}}
 
 .btn{display:inline-flex;align-items:center;gap:18px;background:var(--ivory);color:var(--ink);border:1px solid var(--ivory);padding:18px 34px;font:500 11px var(--sans);letter-spacing:.28em;text-transform:uppercase;cursor:pointer;transition:.35s}
-.btn:hover{background:var(--gold);border-color:var(--gold)}
+.btn:hover{background:var(--platinum);border-color:var(--platinum)}
 .btn.ghost{background:transparent;color:var(--ivory);border-color:var(--line)}
-.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn.ghost:hover{border-color:var(--platinum);color:var(--platinum)}
 
 .hero{min-height:100svh;display:grid;grid-template-columns:1.3fr .7fr;gap:clamp(30px,5vw,90px);align-items:center;padding-top:130px;padding-bottom:70px}
 .hero h1{font-size:clamp(35px,5.7vw,96px);line-height:1.08;margin:30px 0 36px}
 .hero h1 span{display:block}
 .hero p{max-width:480px;color:var(--muted);margin-bottom:46px;font-size:18px}
 .actions{display:flex;gap:14px;flex-wrap:wrap}
-.arch{justify-self:end;width:100%;max-width:440px;aspect-ratio:3/4.35;border-radius:999px 999px 0 0;border:1px solid rgba(201,169,110,.38);padding:12px}
+.arch{justify-self:end;width:100%;max-width:440px;aspect-ratio:3/4.35;border-radius:999px 999px 0 0;border:1px solid rgba(183,213,214,.4);padding:12px}
 .arch>div{height:100%;border-radius:999px 999px 0 0;overflow:hidden;position:relative;
-  background:radial-gradient(ellipse 70% 40% at 50% 30%,rgba(226,196,146,.55),transparent 70%),radial-gradient(ellipse at 20% 100%,#4a2a20,transparent 60%),linear-gradient(180deg,#3a3025,#17120e 75%)}
+  background:radial-gradient(ellipse 70% 40% at 50% 30%,rgba(70,123,128,.8),transparent 70%),radial-gradient(ellipse at 20% 100%,#10272B,transparent 60%),linear-gradient(180deg,#204448,#10272B 75%)}
 .arch svg{position:absolute;inset:0;width:100%;height:100%}
 .orbit{transform-origin:200px 290px;animation:spin 40s linear infinite}
 .orbit.r{animation-direction:reverse;animation-duration:55s}
@@ -66,45 +66,49 @@ nav .navcta{opacity:1;border:1px solid rgba(201,169,110,.55);padding:10px 22px;w
 .manifest p.big{font:400 clamp(25px,3.2vw,46px)/1.45 var(--display);max-width:1040px;margin:40px auto 0;text-wrap:balance}
 
 .light{background:var(--ivory);color:var(--ink)}
-.light .label,.light em{color:#8a6d34}
-.light p{color:#5d564a}
+.light .label{color:var(--ink2)}
+.light em{color:var(--teal)}
+.light p{color:rgba(16,39,43,.78)}
 .head{display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:end;margin-bottom:80px}
 .head h2{margin-top:24px}
 .head p{max-width:430px}
 @media(max-width:900px){.head{grid-template-columns:1fr;margin-bottom:50px}}
 
-.cols{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(14,13,11,.18)}
-.cols article{padding:44px 40px 10px;border-left:1px solid rgba(14,13,11,.18)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(16,39,43,.18)}
+.cols article{padding:44px 40px 10px;border-left:1px solid rgba(16,39,43,.18)}
 .cols article:first-child{border-left:0;padding-left:0}
-.cols svg{width:44px;height:44px;stroke:#8a6d34;fill:none;stroke-width:1;margin-bottom:46px}
+.cols svg{width:44px;height:44px;stroke:var(--teal);fill:none;stroke-width:1;margin-bottom:46px}
 .cols h3{margin-bottom:16px}
-@media(max-width:900px){.cols{grid-template-columns:1fr}.cols article{border-left:0;border-bottom:1px solid rgba(14,13,11,.18);padding:36px 0}.cols svg{margin-bottom:22px}}
+@media(max-width:900px){.cols{grid-template-columns:1fr}.cols article{border-left:0;border-bottom:1px solid rgba(16,39,43,.18);padding:36px 0}.cols svg{margin-bottom:22px}}
 
 .steps{list-style:none;border-top:1px solid var(--line)}
 .steps li{display:grid;grid-template-columns:110px 1fr 1fr;gap:30px;padding:46px 0;border-bottom:1px solid var(--line);align-items:baseline;transition:.4s}
-.steps li:hover{background:linear-gradient(90deg,rgba(201,169,110,.08),transparent)}
-.steps b{font:400 30px var(--display);color:var(--gold)}
+.steps li:hover{background:linear-gradient(90deg,rgba(183,213,214,.08),transparent)}
+.steps b{font:400 30px var(--display);color:var(--platinum)}
 .steps p{color:var(--muted);max-width:480px}
-@media(max-width:800px){.steps li{grid-template-columns:52px 1fr;gap:10px 14px;padding:32px 0}.steps p{grid-column:2}.steps b{font-size:22px}}
+.steps li>div{max-width:520px}
+.steps li>div p{color:var(--muted)}
+.steps li>div p+p,.steps ul+p{margin-top:14px}
+.steps ul.bul{margin:14px 0 0}
+.steps ul.bul li{display:block;padding:5px 0 5px 26px;border:0;position:relative;background:none}
+.steps ul.bul li:hover{background:none}
+.steps ul.bul li::before{content:"";position:absolute;left:2px;top:15px;width:7px;height:7px;border:1px solid var(--platinum);transform:rotate(45deg)}
+.steps ul.bul{color:var(--ivory)}
+@media(max-width:800px){.steps li>div{grid-column:2}.steps li{grid-template-columns:52px 1fr;gap:10px 14px;padding:32px 0}.steps p{grid-column:2}.steps b{font-size:22px}}
 
 .who{background:var(--ink2);display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,120px)}
 .who h2{margin:24px 0 30px}
 .who>div>p{color:var(--muted);max-width:440px}
 .list{list-style:none;margin-top:8px}
 .list li{padding:20px 0 20px 36px;border-bottom:1px solid var(--line);position:relative}
-.list li::before{content:"";position:absolute;left:2px;top:30px;width:9px;height:9px;border:1px solid var(--gold);transform:rotate(45deg)}
+.list li::before{content:"";position:absolute;left:2px;top:30px;width:9px;height:9px;border:1px solid var(--platinum);transform:rotate(45deg)}
 @media(max-width:900px){.who{grid-template-columns:1fr}}
 
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.plan{border:1px solid rgba(14,13,11,.2);padding:48px 38px;display:flex;flex-direction:column;min-height:460px}
-.plan.dark{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
-.plan.dark p,.plan.dark li{color:#b9b1a2}.plan.dark .label{color:var(--gold)}
-.plan h3{font-size:34px;text-transform:uppercase;letter-spacing:.04em;margin:22px 0 14px}
-.plan ul{list-style:none;margin:28px 0 36px;font-size:15px}
-.plan li{padding:12px 0;border-top:1px solid rgba(139,125,100,.28)}
-.plan a{margin-top:auto;font-size:11px;letter-spacing:.28em;text-transform:uppercase;border-bottom:1px solid currentColor;align-self:flex-start;padding-bottom:6px}
-.fine{margin-top:34px;font-size:14px;text-align:center}
-@media(max-width:960px){.plans{grid-template-columns:1fr}.plan{min-height:0}}
+.conf{text-align:center}
+.conf h2{margin:24px 0 28px}
+.conf p.big{font:400 clamp(21px,2.3vw,32px)/1.5 var(--display);max-width:820px;margin:0 auto 48px;color:var(--ink)}
+.light .btn{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+.light .btn:hover{background:var(--teal);border-color:var(--teal);color:var(--ivory)}
 
 .faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}
 .faq h2{margin-top:24px}
@@ -112,17 +116,17 @@ details{border-bottom:1px solid var(--line)}
 details:first-of-type{border-top:1px solid var(--line)}
 summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;padding:30px 0;font:400 clamp(18px,1.7vw,23px)/1.4 var(--display)}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--gold);font-family:var(--sans);font-weight:300;transition:.3s}
+summary::after{content:"+";color:var(--platinum);font-family:var(--sans);font-weight:300;transition:.3s}
 details[open] summary::after{transform:rotate(45deg)}
 details p{color:var(--muted);padding:0 40px 30px 0;max-width:660px}
 @media(max-width:900px){.faq{grid-template-columns:1fr;gap:40px}}
 
-.apply{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(40px,6vw,110px);background:radial-gradient(ellipse at 0% 100%,rgba(110,62,40,.28),transparent 55%),var(--ink2);border-top:1px solid var(--line)}
+.apply{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(40px,6vw,110px);background:radial-gradient(ellipse at 0% 100%,rgba(70,123,128,.32),transparent 55%),var(--ink2);border-top:1px solid var(--line)}
 .apply h2{margin:24px 0 28px}
 .apply>div>p{color:var(--muted);max-width:420px}
-form{border:1px solid var(--line);padding:clamp(24px,4vw,60px);background:rgba(14,13,11,.55);min-width:0}
+form{border:1px solid var(--line);padding:clamp(24px,4vw,60px);background:rgba(16,39,43,.55);min-width:0}
 .progress{display:flex;gap:8px;margin-bottom:34px}
-.progress i{flex:1;height:1px;background:var(--line);transition:.4s}.progress i.on{background:var(--gold)}
+.progress i{flex:1;height:1px;background:var(--line);transition:.4s}.progress i.on{background:var(--platinum)}
 fieldset{border:0;display:none;min-width:0}
 fieldset.on{display:block;animation:in .5s ease}
 @keyframes in{from{opacity:0;transform:translateY(10px)}}
@@ -131,20 +135,20 @@ legend{font:400 27px var(--display);text-transform:uppercase;margin-bottom:28px}
 @media(max-width:600px){.row{grid-template-columns:1fr}}
 .field{margin-bottom:26px;min-width:0}
 .field>label,.field>span{display:block;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
-input[type=text],input[type=number],input[type=email],input[type=tel],select,textarea{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(239,233,222,.24);color:var(--ivory);font:300 17px var(--sans);padding:10px 0;border-radius:0;outline:0;transition:.3s}
+input[type=text],input[type=number],input[type=email],input[type=tel],select,textarea{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(183,213,214,.3);color:var(--ivory);font:300 17px var(--sans);padding:10px 0;border-radius:0;outline:0;transition:.3s}
 textarea{resize:vertical;min-height:84px}
 select{appearance:none;cursor:pointer}
 option{background:var(--ink)}
-input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+input:focus,select:focus,textarea:focus{border-color:var(--platinum)}
 .invalid input,.invalid select,.invalid textarea{border-color:#d48a74}
 .chips{display:flex;flex-wrap:wrap;gap:10px;padding-top:8px}
 .chips input{position:absolute;opacity:0}
 .chips span{display:block;border:1px solid var(--line);padding:9px 20px;font-size:15px;cursor:pointer;transition:.3s}
 .chips input:checked+span{background:var(--ivory);color:var(--ink);border-color:var(--ivory)}
-.chips input:focus-visible+span{outline:1px solid var(--gold);outline-offset:3px}
+.chips input:focus-visible+span{outline:1px solid var(--platinum);outline-offset:3px}
 .invalid .chips span{border-color:#d48a74}
 .consent{display:flex;gap:14px;font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:26px;cursor:pointer}
-.consent input{accent-color:var(--gold);margin-top:5px;flex:none}
+.consent input{accent-color:var(--teal);margin-top:5px;flex:none}
 .consent.invalid{color:#d48a74}
 .nav2{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}
 .back{background:none;border:0;color:var(--muted);font:400 11px var(--sans);letter-spacing:.26em;text-transform:uppercase;cursor:pointer}
@@ -168,8 +172,8 @@ footer{padding:70px var(--pad) 40px;border-top:1px solid var(--line);color:var(-
   <a href="#top" class="logo">Paradise</a>
   <nav>
     <a href="#principles">Principles</a>
-    <a href="#process">Process</a>
-    <a href="#membership">Membership</a>
+    <a href="#process">How we work</a>
+    <a href="#confidentiality">Confidentiality</a>
     <a href="#faq">FAQ</a>
     <a href="#apply" class="navcta">Apply</a>
   </nav>
@@ -188,10 +192,10 @@ footer{padding:70px var(--pad) 40px;border-top:1px solid var(--line);color:var(-
   <div class="arch">
     <div>
       <svg viewBox="0 0 400 580" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <g fill="none" stroke="#e8d4ac">
+        <g fill="none" stroke="#B7D5D6">
           <circle cx="200" cy="290" r="170" stroke-opacity=".12"/>
-          <g class="orbit"><circle cx="200" cy="290" r="140" stroke-opacity=".2" stroke-dasharray="1 7"/><circle cx="340" cy="290" r="3.5" fill="#e8d4ac"/></g>
-          <g class="orbit r"><circle cx="200" cy="290" r="170" stroke="none"/><circle cx="30" cy="290" r="2.5" fill="#e8d4ac"/></g>
+          <g class="orbit"><circle cx="200" cy="290" r="140" stroke-opacity=".2" stroke-dasharray="1 7"/><circle cx="340" cy="290" r="3.5" fill="#B7D5D6"/></g>
+          <g class="orbit r"><circle cx="200" cy="290" r="170" stroke="none"/><circle cx="30" cy="290" r="2.5" fill="#B7D5D6"/></g>
           <circle cx="165" cy="290" r="78" stroke-width="1.2"/>
           <circle cx="235" cy="290" r="78" stroke-width="1.2"/>
         </g>
@@ -236,15 +240,27 @@ footer{padding:70px var(--pad) 40px;border-top:1px solid var(--line);color:var(-
 
 <section id="process">
   <div class="head reveal">
-    <div><div class="label">The process</div><h2>Five steps<br><em>to meeting</em></h2></div>
-    <p style="color:var(--muted)">We never rush. Every stage moves at a pace that feels right to you.</p>
+    <div><div class="label">The process</div><h2>How we<br><em>work</em></h2></div>
+    <p style="color:var(--muted)">A confidential and tactful approach to finding a life partner. We take care of every detail of your dates.</p>
   </div>
   <ol class="steps">
-    <li class="reveal"><b>01</b><h3>Application</h3><p>You tell us briefly about yourself. Your application is read only by our head of client relations.</p></li>
-    <li class="reveal"><b>02</b><h3>Private consultation</h3><p>A confidential meeting or video call about your story, your expectations and your idea of family.</p></li>
-    <li class="reveal"><b>03</b><h3>Personal search</h3><p>Your matchmaker searches within our private network and beyond it, vetting every candidate before suggesting them.</p></li>
-    <li class="reveal"><b>04</b><h3>Introduction</h3><p>A meeting happens only when the interest is mutual. We take care of the place, the time and the details.</p></li>
-    <li class="reveal"><b>05</b><h3>Guidance</h3><p>Tactful feedback after each date and support while the relationship finds its strength.</p></li>
+    <li class="reveal"><b>01</b><h3>Confidential application</h3><p>It all begins with a private questionnaire. It helps us understand who you are, how you live and what kind of partner you are looking for. We take a limited number of clients, so we review every application personally.</p></li>
+    <li class="reveal"><b>02</b><h3>Your personal manager</h3><p>Once we have reviewed your questionnaire, your personal manager will contact you. They will answer your questions, clarify your wishes and explain the next steps.</p></li>
+    <li class="reveal"><b>03</b><h3>Introductory stage — <em>£5,000</em></h3>
+      <div>
+        <p>This is where our work together begins. Over 90 days we:</p>
+        <ul class="bul">
+          <li>build your detailed personal profile</li>
+          <li>search for potential candidates suited to you</li>
+          <li>arrange the first introductions</li>
+          <li>fully prepare your dates: venue, reservation, flowers, car</li>
+          <li>take your individual wishes into account for every meeting</li>
+        </ul>
+        <p>This stage lets you assess our approach before any long-term commitment. If you decide to continue, the amount is credited towards the next stage.</p>
+      </div></li>
+    <li class="reveal"><b>04</b><h3>The search</h3><p>When you are ready to continue, we draw up an individual search plan. After every date we refine the selection, taking into account your impressions and the opinion of the women you meet.</p></li>
+    <li class="reveal"><b>05</b><h3>Concierge at every step</h3><p>From the first dinner to a weekend away together, or the perfect proposal, our concierge team takes care of every detail. All you have to do is get to know each other.</p></li>
+    <li class="reveal"><b>06</b><h3>Payment for results</h3><p>The main part of our fee depends on your success: on the moment you begin an exclusive relationship, and on the engagement, if it happens. Terms are discussed in person and set out clearly in the contract.</p></li>
   </ol>
 </section>
 
@@ -263,29 +279,13 @@ footer{padding:70px var(--pad) 40px;border-top:1px solid var(--line);color:var(-
   </ul>
 </section>
 
-<section class="light" id="membership">
-  <div class="head reveal">
-    <div><div class="label">Membership</div><h2>As much attention<br><em>as you need</em></h2></div>
-    <p>We work with a limited number of clients at a time, so that each one has our full attention.</p>
+<section class="light conf" id="confidentiality">
+  <div class="reveal">
+    <div class="label">Confidentiality</div>
+    <h2>Your private life<br><em>fully protected</em></h2>
+    <p class="big">Every client, every candidate and every conversation remains strictly confidential.</p>
+    <a href="#apply" class="btn">Submit an application <span>→</span></a>
   </div>
-  <div class="plans">
-    <div class="plan reveal">
-      <div class="label">Tier one</div><h3>Signature</h3><p>A personal search in your city.</p>
-      <ul><li>Dedicated matchmaker</li><li>Compatibility profile</li><li>Vetted introductions</li><li>Feedback after every meeting</li></ul>
-      <a href="#apply" data-plan="Signature">Enquire →</a>
-    </div>
-    <div class="plan dark reveal">
-      <div class="label">Tier two</div><h3>Private</h3><p>An extended search, including beyond our own network.</p>
-      <ul><li>Everything in Signature</li><li>Targeted headhunting</li><li>Stylist and psychologist sessions</li><li>Date planning</li></ul>
-      <a href="#apply" data-plan="Private">Enquire →</a>
-    </div>
-    <div class="plan reveal">
-      <div class="label">By invitation</div><h3>Atelier</h3><p>An international search with a team built around you.</p>
-      <ul><li>Everything in Private</li><li>Search across several countries</li><li>Dedicated team</li><li>Travel arrangements</li></ul>
-      <a href="#apply" data-plan="Atelier">Enquire →</a>
-    </div>
-  </div>
-  <p class="fine">Fees are discussed individually after a private consultation.</p>
 </section>
 
 <section class="faq" id="faq">
@@ -328,8 +328,6 @@ footer{padding:70px var(--pad) 40px;border-top:1px solid var(--line);color:var(-
         <label><input type="radio" name="goal" value="Marriage and family" required><span>Marriage and family</span></label>
         <label><input type="radio" name="goal" value="Long-term relationship"><span>Long-term relationship</span></label>
       </div></div>
-      <div class="field"><label for="plan">Membership</label>
-        <select id="plan" name="plan"><option>Not sure yet</option><option>Signature</option><option>Private</option><option>Atelier</option></select></div>
       <div class="field"><label for="about">Your ideal partner</label><textarea id="about" name="about" placeholder="Values, character, way of life…"></textarea></div>
     </fieldset>
 
@@ -419,7 +417,6 @@ form.addEventListener("submit", async e=>{
     error.textContent = "We could not send your application. Please try again shortly.";
   }
 });
-document.querySelectorAll("[data-plan]").forEach(a=>a.onclick=()=>$("#plan").value=a.dataset.plan);
 
 const hdr = $("#hdr"), onScroll = ()=>hdr.classList.toggle("solid",scrollY>30);
 addEventListener("scroll",onScroll,{passive:true}); onScroll();
