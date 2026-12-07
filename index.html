@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PARADISE — Premium Matchmaking Agency</title>
 <meta name="description" content="Discreet, personal matchmaking for those seeking a serious relationship, marriage and family.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -31,11 +34,12 @@ section{padding:clamp(88px,12vw,180px) var(--pad);position:relative}
 
 header{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px var(--pad);transition:.4s;border-bottom:1px solid transparent}
 header.solid{background:rgba(16,39,43,.9);backdrop-filter:blur(14px);border-color:var(--line);padding-top:14px;padding-bottom:14px}
-.logo{font:400 17px var(--display);letter-spacing:.34em;text-transform:uppercase;white-space:nowrap}
+.logo{display:block;line-height:0}
+.logo img{display:block;height:30px;width:auto;filter:brightness(0) invert(1)}
 nav{display:flex;gap:40px;font-size:11px;letter-spacing:.26em;text-transform:uppercase;align-items:center}
 nav a{opacity:.75;transition:.3s} nav a:hover{opacity:1;color:var(--platinum)}
 nav .navcta{opacity:1;border:1px solid rgba(183,213,214,.55);padding:10px 22px;white-space:nowrap}
-@media(max-width:960px){nav a:not(.navcta){display:none}.logo{font-size:13px;letter-spacing:.22em}nav .navcta{padding:8px 14px;font-size:10px;letter-spacing:.18em}}
+@media(max-width:960px){nav a:not(.navcta){display:none}.logo img{height:24px}nav .navcta{padding:8px 14px;font-size:10px;letter-spacing:.18em}}
 
 .btn{display:inline-flex;align-items:center;gap:18px;background:var(--ivory);color:var(--ink);border:1px solid var(--ivory);padding:18px 34px;font:500 11px var(--sans);letter-spacing:.28em;text-transform:uppercase;cursor:pointer;transition:.35s}
 .btn:hover{background:var(--platinum);border-color:var(--platinum)}
@@ -158,7 +162,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--platinum)}
 @media(max-width:900px){.apply{grid-template-columns:1fr}}
 
 footer{padding:70px var(--pad) 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
-.mark{font:400 clamp(32px,9vw,150px)/1 var(--display);letter-spacing:.12em;text-transform:uppercase;text-align:center;color:var(--gold);opacity:.4;white-space:nowrap;margin-bottom:56px}
+.foot-logo{display:flex;justify-content:center;margin-bottom:48px}
+.foot-logo img{display:block;height:30px;width:auto;filter:brightness(0) invert(1)}
+@media(max-width:960px){.foot-logo img{height:24px}}
 .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 .reveal{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1s ease}
@@ -169,7 +175,7 @@ footer{padding:70px var(--pad) 40px;border-top:1px solid var(--line);color:var(-
 <body>
 
 <header id="hdr">
-  <a href="#top" class="logo">Paradise</a>
+  <a href="#top" class="logo" aria-label="Paradise Agency"><img src="images/logo.png" alt="Paradise Agency"></a>
   <nav>
     <a href="#principles">Principles</a>
     <a href="#process">How we work</a>
@@ -354,7 +360,7 @@ footer{padding:70px var(--pad) 40px;border-top:1px solid var(--line);color:var(-
 </section>
 
 <footer>
-  <div class="mark">Paradise</div>
+  <a href="#top" class="foot-logo" aria-label="Paradise Agency"><img src="images/logo.png" alt="Paradise Agency"></a>
   <div class="foot">
     <span>© 2026 PARADISE. Premium Matchmaking Agency.</span>
     <span>18+ only</span>
