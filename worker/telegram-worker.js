@@ -1,16 +1,15 @@
-// Vercel Function: receives the application form and forwards it to a Telegram group.
+// Cloudflare Worker: receives the application form and forwards it to a Telegram group.
 //
-// Environment variables (Vercel -> Project -> Settings -> Environment Variables):
-//   BOT_TOKEN  token from @BotFather (mark as Sensitive)
-//   ROUTES     JSON: which site sends to which chat, for example
-//              {"https://paradisematchmaking.co.uk":"-1001234567890","https://www.paradisematchmaking.co.uk":"-1001234567890"}
+// Settings (Cloudflare dashboard -> Worker -> Settings -> Variables and Secrets):
+//   BOT_TOKEN  (Secret)  token from @BotFather
+//   ROUTES     (Text)    JSON: which site sends to which chat, for example
+//                        {"https://paradisematchmaking.co.uk":"-1001234567890","https://www.paradisematchmaking.co.uk":"-1001234567890"}
 
 const esc = s => String(s ?? "").replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
 const clip = (v, n) => String(v ?? "").trim().slice(0, n);
 
 export default {
-  async fetch(request) {
-    const env = process.env;
+  async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
     let routes = {};
     try { routes = JSON.parse(env.ROUTES || "{}"); } catch {}
