@@ -122,7 +122,7 @@ details p{color:var(--muted);padding:0 40px 30px 0;max-width:660px}
 @media(max-width:900px){.faq{grid-template-columns:1fr;gap:40px}}
 
 .apply{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(40px,6vw,110px);background:radial-gradient(ellipse at 0% 100%,rgba(70,123,128,.32),transparent 55%),var(--ink2);border-top:1px solid var(--line)}
-.apply h2{margin:24px 0 28px}
+.apply h2{margin:24px 0 28px;white-space:nowrap}
 .apply>div>p{color:var(--muted);max-width:420px}
 form{border:1px solid var(--line);padding:clamp(24px,4vw,60px);background:rgba(16,39,43,.55);min-width:0}
 .progress{display:flex;gap:8px;margin-bottom:34px}
@@ -302,7 +302,7 @@ footer{padding:70px var(--pad) 40px;border-top:1px solid var(--line);color:var(-
 <section class="apply" id="apply">
   <div class="reveal">
     <div class="label">Private application</div>
-    <h2>It begins with<br><em>a conversation</em></h2>
+    <h2>It begins<br>with <em>a<br>conversation</em></h2>
     <p>It takes about two minutes. Applying places you under no obligation, and everything you share remains strictly confidential.</p>
   </div>
   <form id="form" novalidate>
@@ -339,10 +339,7 @@ footer{padding:70px var(--pad) 40px;border-top:1px solid var(--line);color:var(-
         <label><input type="radio" name="channel" value="Telegram"><span>Telegram</span></label>
         <label><input type="radio" name="channel" value="Email"><span>Email</span></label>
       </div></div>
-      <div class="row">
-        <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
-        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
-      </div>
+      <div class="field"><label for="contact" id="contactLabel">Phone number</label><input id="contact" name="contact" type="tel" inputmode="tel" autocomplete="tel" placeholder="+44 7700 900000" pattern="\+?[0-9\s.\(\)\-]{7,20}" required></div>
       <label class="consent"><input type="checkbox" name="consent" required><span>I am over 18, free to enter a relationship, and I consent to the processing of my personal data.</span></label>
     </fieldset>
 
@@ -372,6 +369,23 @@ const ENDPOINT = "";
 
 const $ = s => document.querySelector(s);
 const form = $("#form"), sets = [...form.querySelectorAll("fieldset")], bars = [...form.querySelectorAll(".progress i")];
+const CONTACT = {
+  "Phone":    {label:"Phone number",  type:"tel",   inputmode:"tel",   autocomplete:"tel", placeholder:"+44 7700 900000", pattern:"\\+?[0-9\\s.\\(\\)\\-]{7,20}"},
+  "WhatsApp": {label:"WhatsApp number", type:"tel", inputmode:"tel",   autocomplete:"tel", placeholder:"+44 7700 900000", pattern:"\\+?[0-9\\s.\\(\\)\\-]{7,20}"},
+  "Telegram": {label:"Telegram username", type:"text", inputmode:"text", autocomplete:"off", placeholder:"@username", pattern:"@?[A-Za-z0-9_]{5,32}"},
+  "Email":    {label:"Email", type:"email", inputmode:"email", autocomplete:"email", placeholder:"name@example.com", pattern:""}
+};
+const contact = $("#contact");
+function setChannel(v){
+  const c = CONTACT[v]; if(!c) return;
+  $("#contactLabel").textContent = c.label;
+  contact.type = c.type; contact.value = ""; contact.placeholder = c.placeholder;
+  contact.setAttribute("inputmode",c.inputmode); contact.setAttribute("autocomplete",c.autocomplete);
+  c.pattern ? contact.setAttribute("pattern",c.pattern) : contact.removeAttribute("pattern");
+  contact.closest(".field").classList.remove("invalid");
+}
+form.querySelectorAll('input[name="channel"]').forEach(r=>r.addEventListener("change",()=>setChannel(r.value)));
+contact.addEventListener("blur",()=>{ if(form.channel.value==="Telegram" && contact.value.trim() && !contact.value.startsWith("@")) contact.value = "@"+contact.value.trim(); });
 const next = $("#next"), back = $("#back"), error = $("#error");
 let step = 0;
 
